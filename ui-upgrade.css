@@ -343,3 +343,22 @@ button.card:active,.btn:active{transform:scale(.95)}
 }
 body.no-motion .page.active{animation:none}
 body.no-motion .nav-pill.ready{transition:none}
+
+
+/* ===== Toggle gaya iOS (menimpa aturan lama yang membuatnya rusak) ===== */
+.me-switch{
+  -webkit-appearance:none!important;appearance:none!important;
+  width:51px!important;height:31px!important;flex:0 0 51px!important;border-radius:999px!important;
+  background:#3a3558!important;position:relative!important;cursor:pointer;border:0!important;margin:0!important;
+  transition:background .35s var(--spring)!important;accent-color:auto!important;
+}
+.me-switch::after{
+  content:""!important;position:absolute!important;top:2px!important;left:2px!important;width:27px!important;height:27px!important;
+  border-radius:50%!important;background:#fff!important;box-shadow:0 3px 8px #0006!important;
+  transition:transform .45s var(--bounce)!important;
+}
+.me-switch:checked{background:#7c5cf4!important}
+.me-switch:checked::after{left:2px!important;transform:translateX(20px)!important}
+.me-switch:active::after{width:33px!important}
+.me-switch:checked:active::after{transform:translateX(14px)!important}
+.me-switch:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

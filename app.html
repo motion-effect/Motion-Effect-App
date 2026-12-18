@@ -297,7 +297,7 @@ function saveSpotify(){
  write('me_music',[{id:Date.now(),url,date:new Date().toLocaleDateString('id-ID')},...read('me_music')]);
  $('spotifyUrl').value='';render();notify('Spotify link saved.');
 }
-function playSpotify(id){const m=read('me_music').find(x=>String(x.id)===id);if(m)$('player').innerHTML=`<iframe height="152" src="${embed(m.url)}" allow="autoplay; encrypted-media"></iframe>`;scrollTo(0,0)}
+function playSpotify(id){const m=read('me_music').find(x=>String(x.id)===id);if(m&&window.SpotifyDock&&SpotifyDock.load(m.url,true))return;if(m)$('player').innerHTML=`<iframe height="152" src="${embed(m.url)}" allow="autoplay; encrypted-media"></iframe>`;scrollTo(0,0)}
 function removeSpotify(id){write('me_music',read('me_music').filter(x=>String(x.id)!==id));render()}
 
 const dbReady=new Promise((ok,no)=>{
@@ -413,8 +413,9 @@ icon.src='spotify-icon.svg';
 <script src="project-format.js?v=1.1"></script>
 <script src="project-interchange-ui.js?v=1.0"></script>
 <script type="module" src="cloud-projects.js?v=1.0"></script>
-<link rel="stylesheet" href="ui-upgrade.css?v=20261218-ui4">
+<link rel="stylesheet" href="ui-upgrade.css?v=20261218-ui5">
 <script src="nav-motion.js"></script>
+<script src="spotify-dock.js"></script>
 <script src="pwa.js"></script>
 </body>
 </html>
