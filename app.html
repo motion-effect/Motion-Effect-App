@@ -246,9 +246,9 @@ function navigate(page){
  document.body.classList.toggle('editor-open',page==='editor');
  if(page!=='editor'&&window.VideoEditor)window.VideoEditor.close();
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page||(page==='settings'&&b.dataset.page==='profile')));
  if(page==='profile'){if(window.MEProfile&&typeof window.MEProfile.render==='function')window.MEProfile.render();else renderProfile();}
- scrollTo(0,0);render();
+ scrollTo(0,0);{const _a=document.querySelector('.app');if(_a)_a.scrollTop=0}render();
  if(page==='profile'){if(window.MEProfile&&typeof window.MEProfile.render==='function')window.MEProfile.render();else renderProfile();}
 }
 window.addEventListener('storage',event=>{
@@ -413,7 +413,8 @@ icon.src='spotify-icon.svg';
 <script src="project-format.js?v=1.1"></script>
 <script src="project-interchange-ui.js?v=1.0"></script>
 <script type="module" src="cloud-projects.js?v=1.0"></script>
-<link rel="stylesheet" href="ui-upgrade.css?v=20261218-ui3">
+<link rel="stylesheet" href="ui-upgrade.css?v=20261218-ui4">
+<script src="nav-motion.js"></script>
 <script src="pwa.js"></script>
 </body>
 </html>

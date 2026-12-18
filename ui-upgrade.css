@@ -299,3 +299,47 @@ body.no-motion .hero-timeline .playhead{animation:none;left:46%}
   background:transparent;border-color:#ff8b9b33;color:#ff9aa8;
 }
 #projectList .item .btn:last-of-type:hover,#recentProjects .item .btn:last-of-type:hover{background:#ff8b9b14;border-color:#ff8b9b88}
+
+
+/* ===== Gerak ala iOS + bar bawah yang stabil ===== */
+:root{--spring:cubic-bezier(.32,.72,0,1);--bounce:cubic-bezier(.34,1.56,.64,1)}
+
+/* Scroll di dalam .app (bukan dokumen) → bar fixed tidak ikut goyang saat pindah menu */
+@media(max-width:899px){
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  .app{height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;
+    padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+  .nav{will-change:auto;transform:translateZ(0)}
+}
+
+/* Transisi halaman: halus, pendek, dengan sedikit skala */
+.page.active{animation:pageIn .55s var(--spring) backwards}
+@keyframes pageIn{from{opacity:0;transform:translate3d(var(--dx,28px),12px,0) scale(.985)}}
+
+/* Pill aktif yang meluncur antar tab */
+.nav-pill{position:absolute;left:0;top:0;z-index:0;border-radius:18px;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,#b49cff33,#7c5cf424);border:1px solid #ffffff22;
+  box-shadow:inset 0 1px #ffffff2e,0 8px 20px -10px #7c5cf4;will-change:transform,width}
+.nav-pill.ready{transition:transform .6s var(--spring),width .6s var(--spring),height .6s var(--spring),opacity .25s}
+@media(max-width:899px){
+  .nav button.active,.nav button:hover{background:transparent}
+  .nav button{transition:transform .45s var(--bounce),color .3s}
+  .nav button:active{transform:scale(.9)}
+  .nav button svg,.nav-avatar{transition:transform .5s var(--bounce),fill .3s}
+  .nav button.active svg,.nav button.active .nav-avatar{transform:translateY(-1px) scale(1.12)}
+  .nav button .nav-label{transition:color .3s,font-weight .3s}
+}
+@media(min-width:900px){.nav-pill{display:none}}
+
+/* Pengaturan pindah ke Profil */
+.nav button[data-page=settings]{display:none}
+
+/* Tekanan tombol terasa fisik */
+.btn,button.card,.item{transition:transform .4s var(--bounce),background .25s,border-color .25s}
+button.card:active,.btn:active{transform:scale(.95)}
+
+@media(prefers-reduced-motion:reduce){
+  .page.active{animation:none}.nav-pill.ready{transition:none}
+}
+body.no-motion .page.active{animation:none}
+body.no-motion .nav-pill.ready{transition:none}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'motion-effect-v9';
+const CACHE_NAME = 'motion-effect-v10';
 const APP_SHELL = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const APP_SHELL = [
   './app-shell.js',
   './video-editor.css',
   './ui-upgrade.css',
+  './nav-motion.js',
   './video-editor.js',
   './i18n.js',
   './locales/id.js',

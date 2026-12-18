@@ -149,7 +149,11 @@ $('#fi').onchange=e=>{[...e.target.files].forEach(f=>{const isV=f.type.startsWit
 let rec,chunks;
 function exportVideo(){if(!window.MediaRecorder)return toast('Browser ini belum mendukung ekspor video.');stop();t=0;render();chunks=[];
  const mt=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));rec=new MediaRecorder(cv.captureStream(30),{mimeType:mt,videoBitsPerSecond:6e6});rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
- rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));a.download=(P.name||'motion-effect')+'.webm';a.click();$('#ov').classList.remove('on')};
+ rec.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),fn=(P.name||'motion-effect')+'.webm',file=new File([blob],fn,{type:'video/webm'}),o=$('#ov');
+  const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click()};
+  o.innerHTML='<div style="text-align:center;display:grid;gap:10px;padding:20px"><div>Video siap ✓</div><button class="b p" id="sv">Simpan ke Galeri / Bagikan</button><button class="b" id="dl">Unduh ke Penyimpanan</button><button class="b" id="cl">Tutup</button></div>';
+  $('#sv').onclick=async()=>{try{if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:fn});else dl()}catch(e){}};
+  $('#dl').onclick=dl;$('#cl').onclick=()=>o.classList.remove('on')};
  exporting=true;$('#ov').textContent='Mengekspor… jangan tutup halaman ini';$('#ov').classList.add('on');rec.start();play()}
 function finishExport(){exporting=false;setTimeout(()=>rec.stop(),200)}
 /* ---------- layar ---------- */
