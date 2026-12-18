@@ -1,4 +1,4 @@
-# 🎬 Motion Effect
+🎬 Motion Effect
 
 Create Beyond Imagination.
 
