@@ -1,8 +1,9 @@
-const CACHE_NAME = 'motion-effect-v8';
+const CACHE_NAME = 'motion-effect-v9';
 const APP_SHELL = [
   './',
   './index.html',
   './app.html',
+  './studio.html',
   './create-project.html',
   './akun.html',
   './offline.html',
