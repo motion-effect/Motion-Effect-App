@@ -209,8 +209,9 @@ function renderSidebarProfile(){
  if(user){
   const name=meta.name||user.displayName||user.email||'Profile';
   const initial=esc(name.trim().charAt(0).toUpperCase()||'P');
-  const avatar=meta.avatar||user.photoURL
-   ?`<img class="nav-avatar" src="${esc(avatar)}" alt="">`
+  const photo=meta.avatar||user.photoURL||'';
+  const avatar=photo
+   ?`<img class="nav-avatar" src="${esc(photo)}" alt="" referrerpolicy="no-referrer">`
    :`<span class="nav-avatar">${initial}</span>`;
   button.setAttribute('aria-label',`Profile: ${name}`);
   button.innerHTML=`${avatar}<span class="nav-label"><span>Profile</span><small>${esc(user.displayName||user.email||'Signed in')}</small></span>`;
@@ -407,12 +408,12 @@ icon.onload=()=>{icon.alt='';icon.width=icon.height=26;document.querySelector('.
 icon.src='spotify-icon.svg';
 </script>
 <script src="app-shell.js"></script>
-<script type="module" src="profile-pro.js?v=2.3"></script>
+<script type="module" src="profile-pro.js?v=2.4"></script>
 <script src="video-editor.js?v=20261218-mobile-editor"></script>
 <script src="project-format.js?v=1.1"></script>
 <script src="project-interchange-ui.js?v=1.0"></script>
 <script type="module" src="cloud-projects.js?v=1.0"></script>
-<link rel="stylesheet" href="ui-upgrade.css?v=20261218-ui">
+<link rel="stylesheet" href="ui-upgrade.css?v=20261218-ui3">
 <script src="pwa.js"></script>
 </body>
 </html>

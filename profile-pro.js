@@ -181,7 +181,7 @@ import { auth, watchAuth, loadUserProfile, saveUserProfile } from "./firebase-co
   function applyTheme(){
     const choice=localStorage.getItem("me_theme")||"dark",light=choice==="light"||(choice==="system"&&matchMedia("(prefers-color-scheme: light)").matches);
     document.documentElement.dataset.meTheme=light?"light":"dark";document.documentElement.style.colorScheme=light?"light":"dark";
-    const values=light?{"--bg":"#f4f2fa","--surface":"#ffffff","--line":"#e5e0f0","--text":"#211d30","--muted":"#777188"}:{"--bg":"#0d0b18","--surface":"#17142a","--line":"#2c2749","--text":"#f6f5fa","--muted":"#a19dbb"};
+    const values=light?{"--bg":"#f4f2fa","--surface":"#ffffff","--line":"#e5e0f0","--text":"#211d30","--muted":"#777188"}:{"--bg":"#0b0916","--surface":"#15122a","--line":"#2b2650","--text":"#f6f5fa","--muted":"#a29fbd"};
     for(const [k,v] of Object.entries(values))document.documentElement.style.setProperty(k,v);
     document.documentElement.style.setProperty("--accent",localStorage.getItem("me_accent")||"#b49cff");
   }
