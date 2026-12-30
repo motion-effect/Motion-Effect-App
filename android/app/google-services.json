@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "808064851735",
+    "project_id": "motion-effect-546f7",
+    "storage_bucket": "motion-effect-546f7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:808064851735:android:f9eb983232c2d2267ba152",
+        "android_client_info": {
+          "package_name": "com.motioneffect.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "808064851735-9enu2sptnedr5ovl6tisbikjmvp98sg7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.motioneffect.app",
+            "certificate_hash": "1e6221939a34bca7a9b54726ddbe6c2dfc205b9a"
+          }
+        },
+        {
+          "client_id": "808064851735-acajobu8qhimmo56p8dpq23du2h07m54.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPXwYAf7XF7HYnHAkhi3Lw3akZFWIbDaE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "808064851735-acajobu8qhimmo56p8dpq23du2h07m54.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,666 @@
+
+/* =====================================================
+   MOTION EFFECT — ME MUSIC
+   Dark Liquid Glass UI
+===================================================== */
+
+#spotify.me-music {
+  --mm-bg: #09090f;
+  --mm-panel: rgba(255,255,255,.045);
+  --mm-panel-hover: rgba(255,255,255,.075);
+  --mm-border: rgba(255,255,255,.09);
+  --mm-muted: #9995aa;
+  --mm-accent: #b49cff;
+  --mm-pink: #e4a3ff;
+  color: #f8f6ff;
+  padding: 24px 20px 125px;
+  min-height: 100%;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+
+#spotify.me-music::before {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  background: rgba(139,92,246,.10);
+  filter: blur(100px);
+  top: -180px;
+  right: -170px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#spotify.me-music button,
+#spotify.me-music input {
+  font: inherit;
+}
+
+#spotify.me-music button {
+  cursor: pointer;
+  color: inherit;
+}
+
+#spotify .mm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+#spotify .mm-kicker {
+  display: block;
+  color: var(--mm-muted);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+
+#spotify .mm-header h1 {
+  font-size: clamp(30px,5vw,46px);
+  line-height: 1;
+  letter-spacing: -2px;
+  margin: 0;
+  font-weight: 850;
+}
+
+#spotify .mm-header h1 span {
+  color: var(--mm-accent);
+}
+
+#spotify .mm-header p {
+  color: var(--mm-muted);
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+
+#spotify .mm-profile {
+  width: 45px;
+  height: 45px;
+  border: 1px solid var(--mm-border);
+  border-radius: 16px;
+  background: var(--mm-panel);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: grid;
+  place-items: center;
+}
+
+#spotify .mm-profile svg,
+#spotify .mm-search svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+#spotify .mm-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 8px 7px 15px;
+  border: 1px solid var(--mm-border);
+  border-radius: 17px;
+  background: rgba(255,255,255,.045);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  transition: border-color .25s, background .25s;
+}
+
+#spotify .mm-search:focus-within {
+  border-color: rgba(180,156,255,.55);
+  background: rgba(180,156,255,.07);
+}
+
+#spotify .mm-search svg {
+  color: var(--mm-muted);
+  flex-shrink: 0;
+}
+
+#spotify .mm-search input {
+  min-width: 0;
+  flex: 1;
+  height: 39px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: white;
+  font-size: 13px;
+}
+
+#spotify .mm-search input::placeholder {
+  color: #777386;
+}
+
+#spotify .mm-search button {
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 17px;
+  background: linear-gradient(135deg,#b49cff,#8669dc);
+  color: #171020;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+#spotify .mm-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 20px 0 22px;
+}
+
+#spotify .mm-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+#spotify .mm-tabs button {
+  white-space: nowrap;
+  border: 1px solid var(--mm-border);
+  border-radius: 30px;
+  padding: 9px 16px;
+  background: var(--mm-panel);
+  color: var(--mm-muted);
+  font-size: 12px;
+  transition: .25s;
+}
+
+#spotify .mm-tabs button.active {
+  color: #171020;
+  background: #c5b0ff;
+  border-color: #c5b0ff;
+  font-weight: 800;
+}
+
+#spotify .mm-view {
+  display: none;
+  animation: mmAppear .35s ease both;
+}
+
+#spotify .mm-view.active {
+  display: block;
+}
+
+@keyframes mmAppear {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* HERO */
+
+#spotify .mm-hero {
+  position: relative;
+  min-height: 245px;
+  padding: 28px;
+  border-radius: 27px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 80% 50%,rgba(178,134,255,.35),transparent 40%),
+    linear-gradient(120deg,#211a38,#171323 60%,#11101a);
+  border: 1px solid rgba(210,190,255,.15);
+  isolation: isolate;
+}
+
+#spotify .mm-hero-glow {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  right: 5%;
+  top: 0;
+  background: rgba(176,130,255,.18);
+  filter: blur(65px);
+  z-index: -1;
+}
+
+#spotify .mm-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 60%;
+}
+
+#spotify .mm-tag {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #c7b4ff;
+  font-weight: 800;
+}
+
+#spotify .mm-hero h2 {
+  font-size: clamp(30px,5vw,48px);
+  letter-spacing: -2px;
+  line-height: .98;
+  margin: 15px 0 12px;
+  font-weight: 850;
+}
+
+#spotify .mm-hero h2 em {
+  color: #c4a8ff;
+  font-style: normal;
+}
+
+#spotify .mm-hero p {
+  font-size: 12px;
+  color: #b4aabd;
+  line-height: 1.6;
+}
+
+#spotify .mm-hero-copy > button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: #c6adff;
+  color: #21152f;
+  font-size: 11px;
+  font-weight: 850;
+  margin-top: 8px;
+}
+
+#spotify .mm-hero-art {
+  position: absolute;
+  width: 43%;
+  height: 100%;
+  right: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+}
+
+#spotify .mm-disc {
+  width: clamp(130px,23vw,205px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle,#17151e 0 3px,#292332 4px 5px);
+  border: 1px solid rgba(255,255,255,.17);
+  box-shadow: 0 15px 65px rgba(0,0,0,.5),0 0 55px rgba(180,156,255,.25);
+  display: grid;
+  place-items: center;
+  animation: mmSpin 15s linear infinite;
+}
+
+#spotify .mm-disc > div {
+  width: 32%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle,#171323 0 25%,#c4a6ff 27% 34%,#7757b9 36% 100%);
+}
+
+@keyframes mmSpin {
+  to { transform: rotate(360deg); }
+}
+
+#spotify .mm-art-note {
+  position: absolute;
+  right: 12%;
+  top: 20%;
+  font-size: 35px;
+  color: #d8c5ff;
+  text-shadow: 0 0 25px #b49cff;
+}
+
+#spotify .mm-hero-index {
+  position: absolute;
+  right: 18px;
+  bottom: 15px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #aaa0c0;
+}
+
+/* SECTIONS */
+
+#spotify .mm-section {
+  margin-top: 34px;
+}
+
+#spotify .mm-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+#spotify .mm-section-head h2,
+#spotify .mm-page-heading h2 {
+  font-size: 21px;
+  letter-spacing: -.6px;
+  margin: 0;
+}
+
+#spotify .mm-section-head button {
+  background: transparent;
+  border: 0;
+  color: #c5adff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#spotify .mm-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(145px,1fr));
+  gap: 13px;
+}
+
+#spotify .mm-card {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--mm-border);
+  border-radius: 18px;
+  background: var(--mm-panel);
+  transition: transform .25s,border-color .25s,background .25s;
+  cursor: pointer;
+}
+
+#spotify .mm-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(180,156,255,.4);
+  background: var(--mm-panel-hover);
+}
+
+#spotify .mm-cover {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#34264d,#16131f);
+  overflow: hidden;
+  margin-bottom: 11px;
+  position: relative;
+}
+
+#spotify .mm-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#spotify .mm-cover-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 35px;
+  color: #d2baff;
+  background: radial-gradient(circle at 30% 20%,#7052a4,#21182f 65%);
+}
+
+#spotify .mm-card strong {
+  display: block;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#spotify .mm-card small {
+  display: block;
+  color: var(--mm-muted);
+  font-size: 10px;
+  margin-top: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* MOODS */
+
+#spotify .mm-moods {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+}
+
+#spotify .mm-moods button {
+  border: 1px solid var(--mm-border);
+  background: var(--mm-panel);
+  border-radius: 14px;
+  padding: 16px 10px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 750;
+  transition: .25s;
+}
+
+#spotify .mm-moods button span {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 9px;
+  color: #c6adff;
+}
+
+#spotify .mm-moods button:hover {
+  background: rgba(180,156,255,.12);
+  border-color: #a78bfa;
+  transform: translateY(-2px);
+}
+
+/* TRACK LIST */
+
+#spotify .mm-track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#spotify .mm-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  background: var(--mm-panel);
+  transition: .2s;
+}
+
+#spotify .mm-track:hover {
+  background: var(--mm-panel-hover);
+  border-color: var(--mm-border);
+}
+
+#spotify .mm-track-cover {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  overflow: hidden;
+  background: linear-gradient(135deg,#7052a4,#21182f);
+}
+
+#spotify .mm-track-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#spotify .mm-track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+#spotify .mm-track-info strong {
+  display: block;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#spotify .mm-track-info small {
+  display: block;
+  color: var(--mm-muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+#spotify .mm-track-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#spotify .mm-track-actions button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--mm-border);
+  border-radius: 11px;
+  background: rgba(255,255,255,.04);
+  font-size: 13px;
+}
+
+#spotify .mm-track-actions button.mm-play {
+  background: #c4adff;
+  color: #1c1429;
+  border: 0;
+}
+
+#spotify .mm-track-actions button.mm-fav.active {
+  color: #ff86bc;
+}
+
+/* OTHER PAGES */
+
+#spotify .mm-page-heading {
+  margin: 20px 0 22px;
+}
+
+#spotify .mm-page-heading p {
+  color: var(--mm-muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+#spotify .mm-library-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+#spotify .mm-library-actions button {
+  padding: 12px 15px;
+  border: 1px solid var(--mm-border);
+  background: var(--mm-panel);
+  border-radius: 13px;
+  font-size: 11px;
+}
+
+#spotify .mm-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 35px 20px;
+  border: 1px dashed rgba(180,156,255,.45);
+  background: rgba(180,156,255,.045);
+  border-radius: 20px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+#spotify .mm-upload span {
+  font-size: 30px;
+  color: #c5adff;
+}
+
+#spotify .mm-upload strong {
+  font-size: 13px;
+  margin: 10px 0 5px;
+}
+
+#spotify .mm-upload small {
+  color: var(--mm-muted);
+  font-size: 10px;
+}
+
+/* EMPTY / LOADING / TOAST */
+
+#spotify .mm-loading,
+#spotify .mm-empty {
+  color: var(--mm-muted);
+  text-align: center;
+  padding: 25px 12px;
+  font-size: 12px;
+  border: 1px solid var(--mm-border);
+  background: var(--mm-panel);
+  border-radius: 15px;
+}
+
+#spotify .mm-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 105px;
+  transform: translate(-50%,15px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  padding: 12px 18px;
+  border: 1px solid var(--mm-border);
+  border-radius: 13px;
+  background: rgba(25,20,37,.92);
+  backdrop-filter: blur(20px);
+  color: white;
+  font-size: 11px;
+  transition: .25s;
+}
+
+#spotify .mm-toast.show {
+  opacity: 1;
+  transform: translate(-50%,0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+  #spotify.me-music {
+    padding: 20px 14px 120px;
+  }
+
+  #spotify .mm-hero {
+    min-height: 215px;
+    padding: 20px;
+  }
+
+  #spotify .mm-hero-copy {
+    max-width: 66%;
+  }
+
+  #spotify .mm-hero-art {
+    width: 40%;
+  }
+
+  #spotify .mm-moods {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  #spotify .mm-card-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  #spotify .mm-track-actions button {
+    width: 31px;
+    height: 31px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #spotify .mm-disc {
+    animation: none;
+  }
+
+  #spotify .mm-view,
+  #spotify .mm-card,
+  #spotify .mm-track {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "appId": "com.motioneffect.app",
+  "appName": "motioneffect",
+  "webDir": "www",
+  "plugins": {
+    "FirebaseAuthentication": {
+      "providers": [
+        "google.com"
+      ]
+    },
+    "LiveUpdate": {
+      "readyTimeout": 10000,
+      "autoBlockRolledBackBundles": true,
+      "autoDeleteBundles": false,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnf32Ny2ZPY+Rk9Ju98Pn\n0g2xFbLsRK/uAshg4zqdWvTaLzSsQmu5sf96L3OL8+0/Lik43YxeVM7hvGSQjbEo\nY7Zu2p+VaJBndjmiqTdzqnI73DRCsLgWH3Ih4XPztmVutheZV5EdGtEtXScHCk+n\nDy4iZpF9+mQdGTKIiA66MMVES+GJB7D3omRizIAWnE51RwoKy9DGNQ+EXw3tWszj\n57LILHH6R0psWQ9BEHnkMPuTS7NrNzJmWqu+odWSgq96pnrJrIUbGcOqtTb04cU5\n3RIWOKW+Pom3RrFkfCFIE+6Z4Hym3QGCZyNFnWAFuL+l5PIoPHZjUJhxbkJxYttk\nywIDAQAB\n-----END PUBLIC KEY-----\n"
+    }
+  }
+}

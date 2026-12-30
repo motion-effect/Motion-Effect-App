@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+
+# Android / Gradle
+.gradle/
+android/.gradle/
+android/.kotlin/
+android/.idea/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/.externalNativeBuild/
+android/.cxx/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Private keys and credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+private.pem
+**/private.pem
+motioneffect-keys/
+service-account*.json
+firebase-adminsdk*.json
+
+# Old backup
+backup-google-login/
+
+# OTA generated files
+hosting/updates/bundle-*.zip
+hosting/updates/manifest.json
+
+# Logs
+*.log
+hs_err_pid*.log
+
+# OS / temporary
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak

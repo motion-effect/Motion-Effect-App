@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0b18">
+<title>MOTION EFFECT.</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="video-editor.css?v=20261228-fase1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@600;700&display=swap');
+:root{color-scheme:dark;--bg:#0d0b18;--surface:#17142a;--line:#2c2749;--text:#f6f5fa;--muted:#a19dbb;--accent:#b49cff;--key:#ffc857}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+button,label{outline:none;touch-action:manipulation}button:focus-visible{outline:2px solid var(--accent)}
+body{overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font:14px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:Sora,Inter,sans-serif;line-height:1.25}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{max-width:880px;margin:auto;padding:20px 18px 120px}
+header,.row,.head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:24px}.brand{font-size:19px}.brand span{color:var(--accent)}
+.page{display:none}.page.active{display:block;animation:in .4s cubic-bezier(.22,1,.36,1)}
+@keyframes in{from{opacity:0;transform:translate3d(var(--dx,28px),0,0)}}
+.sub,small,.card p{color:var(--muted)}.sub{margin:4px 0 20px}
+.head{margin:26px 0 12px}.head h3{font-size:16px}
+.hero{background:#6a4ee8;color:#fff;padding:28px 24px;border-radius:26px}
+.hero h1{font-size:clamp(29px,7vw,44px);margin-bottom:10px}
+.track{height:10px;margin-top:24px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#fff6,#fff6) center/100% 2px no-repeat}
+.track i{width:10px;height:10px;background:var(--key);transform:rotate(45deg)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:13px;min-height:42px;padding:8px 14px;font-weight:600}
+.primary{background:#7657ee;border-color:#7657ee;color:#fff}
+.hero .btn{margin-top:18px;background:#fff;border:0;color:#2a1b73}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card,.item,.empty{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+button.card{text-align:left}.card:hover{border-color:var(--accent)}
+.card b{display:block;font-size:26px;color:var(--c,var(--accent))}
+.card p{font-size:12px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:center;gap:8px;padding:12px}
+.item div{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.item small{display:block}
+.empty{text-align:center;color:var(--muted);border-style:dashed}
+.input,select{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:11px}
+.input{width:100%;min-width:0;font-size:16px;margin:10px 0}
+.file{display:block;text-align:center;margin:14px 0;padding:14px;border:2px dashed var(--accent);border-radius:14px;color:var(--accent);font-weight:700;cursor:pointer}
+.file input{display:none}
+video,.card img,audio,iframe{width:100%;border:0;border-radius:14px}
+#player:not(:empty){margin-bottom:16px}
+.nav{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));user-select:none}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:4px 0;font-size:11px;font-weight:600;color:var(--muted);transition:color .25s}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.nav .active{color:var(--text)}
+.nav .active svg{transform:scale(1.12);fill:color-mix(in srgb,currentColor 22%,transparent)}
+.nav button:active svg{transform:scale(.85)}
+.nav .plus{fill:var(--text)!important;stroke:none}
+.nav .plus+path{stroke:var(--bg);stroke-width:2.4}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);width:max-content;max-width:90%;background:var(--text);color:var(--bg);padding:11px 18px;border-radius:12px;display:none}
+body.no-motion *{animation:none!important}
+</style>
+<style>
+.nav [data-page=spotify] svg{width:30px;height:30px;margin:-2px 0;stroke:none;fill:none}
+.nav [data-page=spotify] .bar{stroke:#fff;stroke-width:2.2;transform-box:fill-box;transform-origin:bottom}
+.nav [data-page=spotify].active .bar{animation:eq .7s ease-in-out infinite alternate}
+.nav [data-page=spotify] .bar:nth-of-type(even){animation-delay:-.45s}
+@keyframes eq{to{transform:scaleY(.4)}}
+</style>
+<link rel="stylesheet" href="app-shell.css">
+<script src="locales/id.js"></script>
+<script src="i18n.js"></script>
+  <link rel="stylesheet" href="profile-pro.css">
+
+<style id="me-music-inline-style">
+/* MOTION EFFECT — MUSIC UI */
+
+#spotify.me-music {
+  --accent:#b99cff;
+  --muted:#9993aa;
+  color:#fff;
+  padding:24px 18px 130px;
+  overflow:hidden;
+  position:relative;
+}
+
+#spotify.me-music::before {
+  content:"";
+  position:absolute;
+  width:380px;height:380px;
+  top:-180px;right:-150px;
+  border-radius:50%;
+  background:#8052d5;
+  filter:blur(120px);
+  opacity:.22;
+  pointer-events:none;
+}
+
+#spotify .mm-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:26px;
+}
+
+#spotify .mm-kicker {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2.5px;
+  font-weight:800;
+}
+
+#spotify .mm-header h1 {
+  font-size:40px;
+  letter-spacing:-2px;
+  margin:8px 0;
+  font-weight:900;
+}
+
+#spotify .mm-header h1 span {color:var(--accent)}
+#spotify .mm-header p {color:var(--muted);font-size:13px;margin:0}
+
+#spotify .mm-profile {
+  width:44px;height:44px;
+  border:1px solid #ffffff20;
+  border-radius:15px;
+  background:#ffffff0b;
+  backdrop-filter:blur(20px);
+}
+
+#spotify .mm-profile svg {
+  width:21px;stroke:white;fill:none;stroke-width:1.7;
+}
+
+#spotify .mm-search {
+  display:flex;align-items:center;gap:10px;
+  padding:8px 9px 8px 14px;
+  border:1px solid #ffffff18;
+  background:#ffffff09;
+  border-radius:17px;
+  backdrop-filter:blur(25px);
+}
+
+#spotify .mm-search svg {
+  width:20px;stroke:#aaa;fill:none;stroke-width:2;
+}
+
+#spotify .mm-search input {
+  flex:1;min-width:0;
+  background:transparent;border:0;outline:0;
+  color:white;font-size:13px;
+}
+
+#spotify .mm-search button {
+  border:0;border-radius:11px;
+  padding:11px 17px;
+  background:var(--accent);color:#171020;
+  font-weight:800;font-size:12px;
+}
+
+#spotify .mm-tabs {
+  display:flex;gap:8px;
+  overflow-x:auto;padding:20px 0;
+  scrollbar-width:none;
+}
+
+#spotify .mm-tabs button {
+  white-space:nowrap;
+  padding:10px 17px;
+  border-radius:30px;
+  border:1px solid #ffffff17;
+  background:#ffffff08;color:#aaa;
+  font-size:12px;
+}
+
+#spotify .mm-tabs button.active {
+  background:var(--accent);color:#171020;
+  border-color:var(--accent);font-weight:800;
+}
+
+#spotify .mm-view {display:none;animation:meMusicIn .3s ease}
+#spotify .mm-view.active {display:block}
+
+@keyframes meMusicIn {
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+#spotify .mm-hero {
+  min-height:240px;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  padding:26px;
+  border-radius:25px;
+  border:1px solid #c5aaff25;
+  background:
+    radial-gradient(circle at 85% 40%,#9769d755,transparent 40%),
+    linear-gradient(120deg,#29203d,#15121f);
+}
+
+#spotify .mm-hero-copy {position:relative;z-index:2;max-width:65%}
+#spotify .mm-tag {font-size:9px;letter-spacing:2px;color:#cbb7ff;font-weight:800}
+#spotify .mm-hero h2 {font-size:clamp(30px,5vw,48px);line-height:1;margin:15px 0;letter-spacing:-2px}
+#spotify .mm-hero h2 em {color:#c7aaff;font-style:normal}
+#spotify .mm-hero p {font-size:12px;color:#c0b7ce}
+#spotify .mm-hero-copy button {
+  background:#c7aaff;color:#21152e;
+  border:0;border-radius:12px;
+  padding:12px 17px;font-size:11px;font-weight:800;
+}
+
+#spotify .mm-hero-art {
+  position:absolute;right:0;top:0;width:42%;height:100%;
+  display:grid;place-items:center;
+}
+
+#spotify .mm-disc {
+  width:min(190px,85%);aspect-ratio:1;
+  border-radius:50%;
+  background:repeating-radial-gradient(circle,#17131f 0 4px,#393044 5px 6px);
+  display:grid;place-items:center;
+  box-shadow:0 0 60px #b99cff35;
+  animation:meDiscSpin 16s linear infinite;
+}
+
+#spotify .mm-disc div {
+  width:32%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#171020 25%,#c3a4ff 28% 45%,#7956ad 48%);
+}
+
+@keyframes meDiscSpin {to{transform:rotate(360deg)}}
+
+#spotify .mm-hero-index {
+  position:absolute;right:16px;bottom:13px;
+  color:#aaa;font-size:9px;letter-spacing:2px;
+}
+
+#spotify .mm-section {margin-top:32px}
+#spotify .mm-section-head {
+  display:flex;justify-content:space-between;
+  align-items:end;margin-bottom:16px;
+}
+
+#spotify .mm-section-head h2,
+#spotify .mm-page-heading h2 {
+  font-size:21px;margin:5px 0 0;letter-spacing:-.5px;
+}
+
+#spotify .mm-section-head button {
+  background:none;border:0;color:#c4aaff;font-size:11px;
+}
+
+#spotify .mm-card-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(135px,1fr));
+  gap:12px;
+}
+
+#spotify .mm-card {
+  min-width:0;padding:10px;
+  border:1px solid #ffffff12;
+  border-radius:17px;background:#ffffff08;
+  cursor:pointer;transition:.25s;
+}
+
+#spotify .mm-card:hover {
+  transform:translateY(-4px);
+  background:#ffffff12;border-color:#b99cff55;
+}
+
+#spotify .mm-cover {
+  width:100%;aspect-ratio:1;
+  border-radius:12px;overflow:hidden;
+  margin-bottom:10px;
+  background:linear-gradient(135deg,#7151a2,#21172f);
+}
+
+#spotify .mm-cover img {width:100%;height:100%;object-fit:cover}
+#spotify .mm-cover-placeholder {
+  height:100%;display:grid;place-items:center;
+  font-size:35px;color:#d3baff;
+  background:radial-gradient(circle at 30% 20%,#7652a7,#21172f);
+}
+
+#spotify .mm-card strong {
+  display:block;font-size:12px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+#spotify .mm-card small {
+  display:block;color:var(--muted);
+  font-size:10px;margin-top:5px;
+}
+
+#spotify .mm-moods {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+
+#spotify .mm-moods button {
+  text-align:left;padding:16px 12px;
+  border:1px solid #ffffff15;border-radius:15px;
+  background:#ffffff08;font-size:12px;
+}
+
+#spotify .mm-moods button span {
+  display:block;font-size:21px;
+  color:var(--accent);margin-bottom:8px;
+}
+
+#spotify .mm-track-list {display:flex;flex-direction:column;gap:8px}
+
+#spotify .mm-track {
+  display:flex;align-items:center;gap:12px;
+  min-width:0;padding:10px;
+  border:1px solid transparent;border-radius:15px;
+  background:#ffffff08;
+}
+
+#spotify .mm-track:hover {
+  border-color:#ffffff20;background:#ffffff0e;
+}
+
+#spotify .mm-track-cover {
+  width:48px;height:48px;flex-shrink:0;
+  border-radius:11px;overflow:hidden;
+  background:linear-gradient(135deg,#7652a7,#21172f);
+}
+
+#spotify .mm-track-cover img {width:100%;height:100%;object-fit:cover}
+
+#spotify .mm-track-info {flex:1;min-width:0}
+#spotify .mm-track-info strong {
+  display:block;font-size:12px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+
+#spotify .mm-track-info small {
+  display:block;font-size:10px;color:var(--muted);margin-top:5px;
+}
+
+#spotify .mm-track-actions {display:flex;gap:6px}
+#spotify .mm-track-actions button {
+  width:34px;height:34px;
+  border:1px solid #ffffff18;border-radius:11px;
+  background:#ffffff09;
+}
+
+#spotify .mm-track-actions .mm-play {
+  background:var(--accent);color:#171020;border:0;
+}
+
+#spotify .mm-track-actions .mm-fav.active {color:#ff83ba}
+
+#spotify .mm-page-heading {margin:20px 0}
+#spotify .mm-page-heading p {font-size:12px;color:var(--muted)}
+
+#spotify .mm-library-actions {display:flex;gap:10px;margin-bottom:18px}
+#spotify .mm-library-actions button {
+  padding:12px 16px;border-radius:13px;
+  background:#ffffff09;border:1px solid #ffffff19;
+  font-size:11px;
+}
+
+#spotify .mm-upload {
+  display:flex;flex-direction:column;
+  align-items:center;text-align:center;
+  padding:35px 15px;margin-bottom:20px;
+  border:1px dashed #b99cff66;border-radius:20px;
+  background:#b99cff09;cursor:pointer;
+}
+
+#spotify .mm-upload span {font-size:30px;color:var(--accent)}
+#spotify .mm-upload strong {font-size:13px;margin:10px}
+#spotify .mm-upload small {font-size:10px;color:var(--muted)}
+
+#spotify .mm-loading,
+#spotify .mm-empty {
+  text-align:center;padding:25px;
+  border:1px solid #ffffff15;border-radius:15px;
+  color:var(--muted);font-size:12px;
+}
+
+#spotify .mm-toast {
+  position:fixed;z-index:99999;
+  bottom:100px;left:50%;
+  transform:translate(-50%,15px);
+  opacity:0;pointer-events:none;
+  padding:12px 18px;border-radius:13px;
+  background:#211a30ee;border:1px solid #ffffff22;
+  backdrop-filter:blur(20px);font-size:11px;
+  transition:.25s;
+}
+
+#spotify .mm-toast.show {opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:600px) {
+  #spotify.me-music {padding:18px 13px 120px}
+  #spotify .mm-hero {min-height:210px;padding:19px}
+  #spotify .mm-moods {grid-template-columns:repeat(2,1fr)}
+  #spotify .mm-card-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ==========================================
+   MOTION EFFECT — ME AI STUDIO
+========================================== */
+
+.me-ai-studio {
+  --mai-accent: #aa91ff;
+  --mai-bg: #090910;
+  --mai-muted: #9995aa;
+  color: #f8f6ff;
+  padding: 24px 22px 120px;
+  overflow: hidden;
+}
+
+.me-ai-studio * { box-sizing: border-box; }
+
+.mai-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:27px;
+}
+
+.mai-kicker {
+  color:#a99aeb;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.mai-header h1 {
+  font-size:clamp(27px,5vw,38px);
+  margin:9px 0 5px;
+  letter-spacing:-1.7px;
+  font-weight:850;
+}
+
+.mai-header h1 span { color:var(--mai-accent); }
+.mai-header p { color:var(--mai-muted); font-size:12px; margin:0; }
+
+.mai-status {
+  border:1px solid #ffffff16;
+  border-radius:30px;
+  padding:9px 12px;
+  font-size:9px;
+  letter-spacing:1px;
+  color:#d2c9ff;
+  background:#ffffff08;
+  white-space:nowrap;
+}
+
+.mai-status i {
+  display:inline-block;
+  width:6px;height:6px;
+  background:#9b83ff;
+  border-radius:50%;
+  margin-right:6px;
+  box-shadow:0 0 10px #a58aff;
+}
+
+.mai-hero {
+  min-height:265px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid #ffffff18;
+  border-radius:25px;
+  background:linear-gradient(120deg,#211a38,#100f1b 60%,#19132c);
+  padding:30px;
+  isolation:isolate;
+}
+
+.mai-hero-content { position:relative; z-index:3; max-width:65%; }
+.mai-hero h2 {
+  font-size:clamp(35px,6vw,53px);
+  line-height:.98;
+  letter-spacing:-2px;
+  margin:17px 0 12px;
+}
+.mai-hero h2 em { color:#b7a2ff; font-style:normal; }
+.mai-hero p { color:#c0bace; font-size:12px; line-height:1.7; max-width:290px; }
+
+.mai-hero-content button {
+  margin-top:12px;
+  background:#b49aff;
+  color:#171021;
+  border:0;
+  border-radius:12px;
+  padding:12px 18px;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.mai-orb {
+  position:absolute;
+  border-radius:50%;
+  filter:blur(2px);
+  pointer-events:none;
+}
+.mai-orb-one {
+  width:220px;height:220px;
+  right:0;top:-100px;
+  background:#8d67ff35;
+}
+.mai-orb-two {
+  width:180px;height:180px;
+  right:70px;bottom:-130px;
+  background:#b08cff25;
+}
+
+.mai-hero-symbol {
+  position:absolute;
+  right:7%;top:50%;
+  transform:translateY(-50%);
+  width:155px;height:155px;
+  display:grid;place-items:center;
+}
+
+.mai-symbol-ring {
+  position:absolute;
+  inset:0;
+  border:1px solid #c7adff70;
+  border-radius:50%;
+  box-shadow:0 0 35px #9c70ff35,inset 0 0 30px #9c70ff20;
+  animation:maiRotate 18s linear infinite;
+}
+.mai-symbol-ring:before,.mai-symbol-ring:after {
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px dashed #c6b4ff65;
+  border-radius:50%;
+}
+.mai-symbol-ring:after {
+  inset:28px;
+  border-style:solid;
+  border-color:#bca0ff80;
+}
+.mai-symbol-core {
+  width:85px;height:85px;
+  display:grid;place-items:center;
+  border-radius:26px;
+  background:linear-gradient(140deg,#c1a8ff,#7553bc);
+  color:white;
+  font-size:35px;font-weight:900;
+  box-shadow:0 10px 45px #9b6aff60;
+  transform:rotate(-10deg);
+}
+.mai-symbol-core span {font-size:13px;position:absolute;top:12px;right:14px;}
+
+.mai-hero-label {
+  position:absolute;
+  bottom:17px;right:20px;
+  font-size:8px;letter-spacing:1.5px;
+  color:#bcb0db;
+}
+
+@keyframes maiRotate {to{transform:rotate(360deg)}}
+
+.mai-workspace { margin-top:35px; }
+.mai-workspace-title,.mai-editor-heading {
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.mai-workspace-title h2,.mai-editor-heading h2 {
+  font-size:23px;margin:7px 0;letter-spacing:-.8px;
+}
+.mai-version {font-size:9px;color:#aaa0c5;letter-spacing:1px;}
+
+.mai-category-tabs {
+  display:flex;gap:7px;overflow-x:auto;
+  padding:15px 0;
+}
+.mai-category-tabs button {
+  flex-shrink:0;
+  background:#ffffff08;
+  border:1px solid #ffffff12;
+  color:#aaa4b8;
+  border-radius:30px;
+  padding:9px 15px;
+  font-size:11px;
+}
+.mai-category-tabs button.active {
+  color:#171020;background:#b39aff;border-color:#b39aff;
+  font-weight:800;
+}
+
+.mai-tools-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+}
+
+.mai-tool {
+  text-align:left;
+  min-height:125px;
+  position:relative;
+  padding:16px;
+  color:white;
+  border:1px solid #ffffff12;
+  border-radius:17px;
+  background:linear-gradient(140deg,#ffffff0b,#ffffff04);
+  transition:.25s ease;
+  cursor:pointer;
+}
+.mai-tool:active {transform:scale(.97);}
+.mai-tool:hover {
+  border-color:#a68bff65;
+  background:#a58aff12;
+  transform:translateY(-2px);
+}
+.mai-tool-icon {
+  display:grid;place-items:center;
+  width:34px;height:34px;
+  border-radius:11px;
+  background:#a88aff20;
+  color:#c0aaff;
+  font-size:19px;
+  margin-bottom:13px;
+}
+.mai-tool-name {display:block;font-size:12px;font-weight:800;}
+.mai-tool small {display:block;color:#918ba2;font-size:10px;margin-top:6px;}
+.mai-tool-arrow {position:absolute;right:14px;top:15px;color:#a99aff;}
+.mai-tool-ai {border-color:#aa91ff30;}
+
+.mai-editor {
+  margin-top:38px;
+  padding:19px;
+  border:1px solid #ffffff15;
+  border-radius:22px;
+  background:linear-gradient(145deg,#ffffff0a,#ffffff03);
+}
+.mai-editor-heading {margin-bottom:18px;}
+.mai-editor-heading p {font-size:11px;color:var(--mai-muted);margin:0;}
+.mai-editor-heading button,.mai-preview-top button {
+  background:#ffffff0c;border:1px solid #ffffff15;
+  color:#c6b8ff;border-radius:9px;padding:8px 11px;font-size:10px;
+}
+
+.mai-dropzone {
+  min-height:220px;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  border:1px dashed #a88cff65;
+  border-radius:17px;
+  background:#a88cff08;
+  padding:20px;
+}
+.mai-empty-icon {
+  width:48px;height:48px;border-radius:15px;
+  display:grid;place-items:center;
+  background:#a98cff20;color:#c2aaff;
+  font-size:27px;margin-bottom:13px;
+}
+.mai-dropzone strong {font-size:14px;}
+.mai-dropzone p {font-size:11px;color:#9992a9;}
+.mai-dropzone button {
+  border:0;border-radius:10px;padding:11px 18px;
+  background:#b39aff;color:#171020;font-weight:800;
+  font-size:11px;margin:8px 0;cursor:pointer;
+}
+.mai-dropzone small {font-size:9px;color:#777184;margin-top:7px;}
+
+.mai-preview-top {
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;color:#c7bddb;margin-bottom:12px;
+}
+.mai-preview-frame {
+  display:flex;align-items:center;justify-content:center;
+  min-height:190px;max-height:500px;overflow:hidden;
+  background:#050509;border-radius:14px;
+}
+.mai-preview-frame img {
+  display:block;max-width:100%;max-height:480px;object-fit:contain;
+}
+.mai-preview-frame video {width:100%;max-height:480px;}
+.mai-preview-info {font-size:10px;color:#918aa0;margin-top:10px;}
+
+.mai-controls {margin-top:22px;}
+.mai-controls-heading {display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.mai-controls-heading h3 {font-size:14px;margin:0;}
+.mai-controls-heading span {font-size:8px;letter-spacing:1px;color:#b6a0ff;}
+
+.mai-slider {display:block;margin:17px 0;}
+.mai-slider span {display:flex;justify-content:space-between;font-size:11px;margin-bottom:10px;}
+.mai-slider output {color:#bca8ff;}
+.mai-slider input {width:100%;accent-color:#a88cff;}
+
+.mai-presets {display:flex;gap:7px;flex-wrap:wrap;margin:22px 0;}
+.mai-presets button {
+  padding:9px 12px;border:1px solid #ffffff15;
+  border-radius:9px;background:#ffffff08;color:#c8c0d7;font-size:10px;
+}
+.mai-presets button:focus {background:#b39aff;color:#171020;}
+
+.mai-export {
+  width:100%;padding:14px;border:0;border-radius:12px;
+  background:linear-gradient(100deg,#b49aff,#9676e9);
+  color:#171020;font-weight:900;font-size:12px;cursor:pointer;
+}
+.mai-export-note {text-align:center;color:#827b91;font-size:9px;margin:12px 0 0;}
+
+.mai-bottom-note {
+  display:flex;align-items:center;gap:12px;
+  padding:18px 4px;margin-top:25px;
+}
+.mai-bottom-note>span:first-child {font-size:23px;color:#b39aff;}
+.mai-bottom-note strong {font-size:11px;}
+.mai-bottom-note p {font-size:10px;color:#8e879b;margin:4px 0 0;}
+.mai-beta {margin-left:auto;font-size:9px;color:#bcaaff;letter-spacing:1px;}
+
+.mai-toast {
+  position:fixed;z-index:9999;
+  bottom:90px;left:50%;
+  transform:translate(-50%,15px);
+  opacity:0;pointer-events:none;
+  background:#242032ee;border:1px solid #ffffff20;
+  color:white;border-radius:12px;padding:12px 17px;
+  font-size:11px;transition:.25s;
+  backdrop-filter:blur(20px);
+}
+.mai-toast.show {opacity:1;transform:translate(-50%,0);}
+
+@media(max-width:420px) {
+  .me-ai-studio {padding-left:15px;padding-right:15px;}
+  .mai-hero {padding:23px;min-height:245px;}
+  .mai-hero-content {max-width:75%;}
+  .mai-hero-symbol {right:-40px;opacity:.65;transform:translateY(-50%) scale(.8);}
+  .mai-tools-grid {gap:8px;}
+  .mai-tool {padding:13px;min-height:120px;}
+}
+</style>
+</head>
+<body>
+<div class="startup-splash" id="startupSplash" role="status" aria-label="Loading Motion Effect">
+ <div class="splash-aura"></div>
+ <div class="splash-content">
+  <div class="splash-mark" aria-hidden="true"><span></span><i></i><b></b></div>
+  <div class="splash-title">MOTION <span>EFFECT.</span></div>
+  <div class="splash-caption">Preparing your creative workspace</div>
+  <div class="splash-timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+  <div class="splash-progress"><span></span></div>
+ </div>
+</div>
+<div class="app">
+<header><div class="brand">MOTION <span>EFFECT.</span></div></header>
+<div id="player"></div>
+
+<section class="page active" id="home">
+ <div class="hero"><h1>Make your ideas move.</h1><p>Everything you need to create, edit, and bring your imagination to life.</p><div class="hero-actions"><button class="btn cta" onclick="openCreate()">＋ Create a project</button><button class="btn" data-pwa-install hidden onclick="window.PWA.install()">Install Android app</button><button class="btn" data-pwa-update hidden onclick="window.PWA.update()">Update app</button></div><div class="hero-timeline" aria-hidden="true"><div class="lane"><i></i><i></i><i></i></div><div class="lane"><i></i><i></i></div><div class="lane"><i></i></div><span class="playhead"></span></div></div>
+ <div class="head"><h3>Creative workspace</h3></div>
+ <div class="grid" id="menu"></div>
+ <div class="head"><h3>Recent projects</h3><button class="btn" onclick="navigate('projects')">View all</button></div>
+ <div class="list" id="recentProjects"></div>
+</section>
+
+<section class="page" id="projects">
+ <h1>Projects</h1><p class="sub">Your ideas, all in one place.</p>
+ <button class="btn primary" onclick="openCreate()">＋ New project</button>
+ <div class="head"><h3>My projects</h3><small id="projectCount"></small></div>
+ <div class="list" id="projectList"></div>
+</section>
+
+
+
+<section class="page me-ai-studio" id="spotify">
+  <header class="mai-header">
+    <div>
+      <span class="mai-kicker">MOTION EFFECT / INTELLIGENCE</span>
+      <h1>ME AI <span>Studio.</span></h1>
+      <p>Transform your media. Beyond imagination.</p>
+    </div>
+    <div class="mai-status"><i></i> CREATIVE LAB</div>
+  </header>
+
+  <section class="mai-hero">
+    <div class="mai-orb mai-orb-one"></div>
+    <div class="mai-orb mai-orb-two"></div>
+    <div class="mai-hero-content">
+      <span class="mai-kicker">NEXT GENERATION CREATION</span>
+      <h2>Make every<br>pixel <em>matter.</em></h2>
+      <p>Enhance, transform, and explore your creative possibilities.</p>
+      <button type="button" id="maiImportHero">＋ Import media</button>
+    </div>
+    <div class="mai-hero-symbol">
+      <div class="mai-symbol-ring"></div>
+      <div class="mai-symbol-core">ME<span>✦</span></div>
+    </div>
+    <span class="mai-hero-label">AI CREATIVE ENGINE / 001</span>
+  </section>
+
+  <div class="mai-workspace">
+    <div class="mai-workspace-title">
+      <div><span class="mai-kicker">YOUR WORKSPACE</span><h2>Creative tools</h2></div>
+      <span class="mai-version">ME LAB / V1</span>
+    </div>
+
+    <div class="mai-category-tabs">
+      <button class="active" data-mai-category="all">All tools</button>
+      <button data-mai-category="photo">Photo AI</button>
+      <button data-mai-category="video">Video AI</button>
+    </div>
+
+    <div class="mai-tools-grid">
+      <button class="mai-tool" data-mai-tool="enhance" data-type="photo">
+        <span class="mai-tool-icon">✧</span><span class="mai-tool-name">Photo Enhance</span><small>Improve image quality</small><span class="mai-tool-arrow">↗</span>
+      </button>
+      <button class="mai-tool" data-mai-tool="portrait" data-type="photo">
+        <span class="mai-tool-icon">◉</span><span class="mai-tool-name">Portrait Retouch</span><small>Portrait adjustments</small><span class="mai-tool-arrow">↗</span>
+      </button>
+      <button class="mai-tool" data-mai-tool="upscale" data-type="photo">
+        <span class="mai-tool-icon">⤢</span><span class="mai-tool-name">Image Upscale</span><small>High-resolution workflow</small><span class="mai-tool-arrow">↗</span>
+      </button>
+      <button class="mai-tool mai-tool-ai" data-mai-tool="background" data-type="photo">
+        <span class="mai-tool-icon">▧</span><span class="mai-tool-name">Background Remover</span><small>AI processing required</small><span class="mai-tool-arrow">✦</span>
+      </button>
+      <button class="mai-tool" data-mai-tool="video-enhance" data-type="video">
+        <span class="mai-tool-icon">▷</span><span class="mai-tool-name">Video Enhance</span><small>Video color adjustments</small><span class="mai-tool-arrow">↗</span>
+      </button>
+      <button class="mai-tool mai-tool-ai" data-mai-tool="video-upscale" data-type="video">
+        <span class="mai-tool-icon">⤢</span><span class="mai-tool-name">Video Upscale</span><small>AI processing required</small><span class="mai-tool-arrow">✦</span>
+      </button>
+      <button class="mai-tool mai-tool-ai" data-mai-tool="restoration" data-type="video">
+        <span class="mai-tool-icon">◈</span><span class="mai-tool-name">Video Restoration</span><small>AI processing required</small><span class="mai-tool-arrow">✦</span>
+      </button>
+      <button class="mai-tool" data-mai-tool="color" data-type="video">
+        <span class="mai-tool-icon">◐</span><span class="mai-tool-name">Color Enhancement</span><small>Color grading controls</small><span class="mai-tool-arrow">↗</span>
+      </button>
+    </div>
+  </div>
+
+  <section class="mai-editor" id="maiEditor">
+    <div class="mai-editor-heading">
+      <div><span class="mai-kicker">LOCAL PROCESSING</span><h2>Media workspace</h2><p>Import media to start editing.</p></div>
+      <button id="maiReset" type="button">Reset ↺</button>
+    </div>
+
+    <input type="file" id="maiFileInput" accept="image/*,video/*" hidden>
+
+    <div class="mai-dropzone" id="maiDropzone">
+      <div class="mai-empty-icon">＋</div>
+      <strong>Drop your media here</strong>
+      <p>Choose a photo or video from your device.</p>
+      <button type="button" id="maiChooseFile">Choose media</button>
+      <small>JPG · PNG · WEBP · MP4 · WEBM · MOV*</small>
+    </div>
+
+    <div class="mai-preview-area" id="maiPreviewArea" hidden>
+      <div class="mai-preview-top">
+        <span id="maiFileName">Media preview</span>
+        <button id="maiRemoveMedia" type="button">Remove ×</button>
+      </div>
+      <div class="mai-preview-frame" id="maiPreviewFrame">
+        <img id="maiImagePreview" alt="Image preview" hidden>
+        <video id="maiVideoPreview" controls playsinline hidden></video>
+      </div>
+      <div class="mai-preview-info" id="maiPreviewInfo"></div>
+    </div>
+
+    <div class="mai-controls" id="maiControls" hidden>
+      <div class="mai-controls-heading"><h3>Adjustments</h3><span>LIVE PREVIEW</span></div>
+
+      <label class="mai-slider">
+        <span>Brightness <output id="maiBrightnessValue">100%</output></span>
+        <input type="range" id="maiBrightness" min="50" max="150" value="100">
+      </label>
+      <label class="mai-slider">
+        <span>Contrast <output id="maiContrastValue">100%</output></span>
+        <input type="range" id="maiContrast" min="50" max="150" value="100">
+      </label>
+      <label class="mai-slider">
+        <span>Saturation <output id="maiSaturationValue">100%</output></span>
+        <input type="range" id="maiSaturation" min="0" max="200" value="100">
+      </label>
+      <label class="mai-slider">
+        <span>Blur <output id="maiBlurValue">0px</output></span>
+        <input type="range" id="maiBlur" min="0" max="10" value="0">
+      </label>
+
+      <div class="mai-presets">
+        <button data-mai-preset="normal">Original</button>
+        <button data-mai-preset="cinematic">Cinematic</button>
+        <button data-mai-preset="vivid">Vivid</button>
+        <button data-mai-preset="soft">Soft</button>
+        <button data-mai-preset="mono">Mono</button>
+      </div>
+
+      <button type="button" class="mai-export" id="maiExport">Export image ↓</button>
+      <p class="mai-export-note" id="maiExportNote">Local processing · No AI API connected</p>
+    </div>
+  </section>
+
+  <div class="mai-bottom-note">
+    <span>✦</span>
+    <div><strong>ME AI Studio</strong><p>Creative technology for your next masterpiece.</p></div>
+    <span class="mai-beta">BETA</span>
+  </div>
+  <div class="mai-toast" id="maiToast"></div>
+</section>
+
+
+<section class="page" id="library"><h1>Library</h1><p class="sub">Your imported creative assets.</p><div class="list" id="libraryAudio"></div></section>
+
+<section class="page" id="profile"><h1>Profile</h1><p class="sub">Your personal creative space.</p>
+ <div class="card" id="profileCard"></div>
+</section>
+
+<section class="page" id="settings"><h1>Settings</h1><p class="sub">Customize your experience.</p>
+ <div id="meUpdateCenter"></div>
+ <div class="list">
+  <div class="item"><div>Appearance</div><span class="theme-value">Dark</span></div>
+  <label class="item"><div>Language</div><select id="languageSelect" onchange="save('me_language',this.value)"><option value="id">Indonesia</option><option value="en">English</option></select></label>
+  <label class="item"><div>Interface animations</div><input type="checkbox" id="anim" onchange="save('me_animations',this.checked?'on':'off')"></label>
+  <div class="item"><div>About</div><button class="btn" onclick="navigate('about')">View details</button></div>
+ </div>
+</section>
+
+<section class="page" id="about"><h1>About</h1><p class="sub">Application information.</p>
+ <div class="card"><h2>MOTION EFFECT.</h2><p>A creative workspace for your imagination.</p><p>Version V1. All creative rights reserved.</p></div>
+</section>
+
+<section class="page" id="tools"><h1>Creative Tools</h1><p class="sub">Utilities for your workflow.</p>
+ <div class="grid">
+  <button class="card" onclick="notify('Color tools will be developed.')"><b>◉</b>Color tools</button>
+  <button class="card" onclick="notify('Typography tools will be developed.')"><b>T</b>Typography</button>
+  <button class="card" onclick="navigate('library')"><b>▧</b>Asset manager</button>
+ </div>
+</section>
+
+<section class="page" id="video"><h1>Video Editor</h1><p class="sub">Your video editing workspace.</p>
+ <div class="card"><p>Timeline, transitions, effects, and export are coming later.</p><label class="file">＋ Import video<input type="file" accept="video/*" onchange="preview(this.files[0],'videoPreview')"></label><video id="videoPreview" controls hidden></video></div>
+</section>
+
+<section class="page" id="photo"><h1>Photo Editor</h1><p class="sub">Your photo editing workspace.</p>
+ <div class="card"><p>Filters, crop, adjustment, and export are coming later.</p><label class="file">＋ Import photo<input type="file" accept="image/*" onchange="preview(this.files[0],'photoPreview')"></label><img id="photoPreview" alt="Preview" hidden></div>
+</section>
+
+<section class="page" id="motion"><h1>Motion Graphics</h1><p class="sub">Bring your visuals to life.</p>
+ <div class="card"><p>Keyframes, text animation, transitions, and presets are coming later.</p></div>
+</section>
+<section class="page" id="editor" aria-label="Video editor"></section>
+</div>
+<button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">
+ <span class="nav-toggle-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+ <span class="nav-toggle-content" aria-hidden="true">
+  <span class="nav-toggle-label" id="navToggleLabel">Close</span>
+  <span class="nav-toggle-divider">|</span>
+  <span class="nav-toggle-context" id="navToggleContext">Sidebar Menu</span>
+ </span>
+</button>
+<nav class="nav" id="nav" aria-label="Primary navigation">
+  <a href="me-media/index.html" class="nav-item">
+    <span class="nav-icon">✧</span>
+    <span>ME MEDIA</span>
+  </a>
+</nav>
+<div class="toast" id="toast"></div>
+
+
+<script>
+const $=id=>document.getElementById(id);
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return []}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const empty=t=>`<div class="empty">${t}</div>`;
+const item=(title,sub,btns)=>`<div class="item"><div>${esc(title)}<small>${esc(sub)}</small></div>${btns}</div>`;
+const btn=(label,action)=>`<button class="btn" onclick="${esc(action)}">${window.MotionI18n.t(label)}</button>`;
+function getAuthUser(){
+ try{
+  const user=JSON.parse(localStorage.getItem('me_user')||'null');
+  return user&&typeof user==='object'?user:null;
+ }catch{return null}
+}
+
+$('menu').innerHTML=[['video','▣','Video Editor','#b49cff','Cut and arrange clips on a timeline'],['photo','▧','Photo Editor','#ff93b5','Filters and adjustments'],['motion','✧','Motion Graphics','#ffc857','Keyframes and animation'],['spotify','♫','Spotify','#59dc99','Find music for your edit'],['projects','▤','Projects','#67c7ff','Everything you have made'],['tools','⌘','Creative Tools','#b49cff','Color, type, and assets']]
+ .map(([p,i,n,c,d])=>`<button class="card" style="--c:${c}" onclick="navigate('${p}')"><b aria-hidden="true">${i}</b><span><span class="card-title">${n}</span><span class="card-desc">${d}</span></span></button>`).join('');
+const icons={
+ home:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/>',
+ projects:'<rect x="4" y="3" width="11" height="18" rx="2.5"/><path d="M19.5 6v12"/>',
+ create:'<rect class="plus" x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M12 8v8M8 12h8"/>',
+ spotify:'<defs><linearGradient id="eq" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5fc8"/><stop offset="1" stop-color="#6d4cff"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="7" fill="url(#eq)"/><path class="bar" d="M6.5 10v7"/><path class="bar" d="M10.2 6v11"/><path class="bar" d="M13.9 9v8"/><path class="bar" d="M17.6 7v10"/>',
+ library:'<path d="M3 7a2 2 0 0 1 2-2h4l2.5 2.5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ profile:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6"/>',
+ settings:'<path d="M47,22.5v3c0,1.379-1.121,2.5-2.5,2.5h-2.962c-0.449,1.988-1.223,3.857-2.306,5.576l2.092,2.091c0.975,0.975,0.975,2.562,0,3.536l-2.121,2.121c-0.975,0.974-2.562,0.975-3.536,0l-2.091-2.092c-1.719,1.083-3.588,1.856-5.576,2.306V44.5c0,1.379-1.121,2.5-2.5,2.5h-3c-1.379,0-2.5-1.121-2.5-2.5v-2.962c-1.988-0.449-3.857-1.223-5.576-2.306l-2.091,2.092c-0.975,0.974-2.562,0.975-3.536,0l-2.121-2.121c-0.975-0.975-0.975-2.562,0-3.536l2.092-2.091C7.685,31.857,6.911,29.988,6.462,28H3.5C2.121,28,1,26.879,1,25.5v-3C1,21.121,2.121,20,3.5,20h2.962c0.449-1.988,1.223-3.857,2.306-5.576l-2.092-2.091c-0.975-0.975-0.975-2.562,0-3.536l2.121-2.121c0.974-0.974,2.561-0.976,3.536,0l2.091,2.092C16.143,7.685,18.012,6.911,20,6.462V3.5C20,2.121,21.121,1,22.5,1h3C26.879,1,28,2.121,28,3.5v2.962c1.988,0.449,3.857,1.223,5.576,2.306l2.091-2.092c0.974-0.974,2.561-0.976,3.536,0l2.121,2.121c0.975,0.975,0.975,2.562,0,3.536l-2.092,2.091c1.083,1.719,1.856,3.588,2.306,5.576H44.5C45.879,20,47,21.121,47,22.5z M24,13c-6.065,0-11,4.935-11,11s4.935,11,11,11s11-4.935,11-11S30.065,13,24,13z"/>'
+};
+const navButton=(page,label,action,index)=>`<button style="--nav-index:${index}" data-page="${page}" aria-label="${label}" onclick="${action}"><svg viewBox="${page==='settings'?'0 0 48 48':'0 0 24 24'}" aria-hidden="true">${icons[page]}</svg><span class="nav-label">${label}</span></button>`;
+$('nav').innerHTML=`<div class="nav-main">
+ ${[['home','Home'],['projects','Projects'],['create','Create'],['spotify','AI Studio']].map(([p,n],index)=>navButton(p,n,p==='create'?'openCreate()':`navigate('${p}')`,index)).join('')}
+</div>
+<div class="nav-footer">
+ ${navButton('settings','Settings',"navigate('settings')",4)}
+ <div class="nav-divider" aria-hidden="true"></div>
+ <button id="navProfile" data-page="profile" aria-label="Profile" onclick="navigate('profile')"></button>
+</div>`;
+function renderSidebarProfile(){
+ const user=getAuthUser(),meta=(()=>{try{return JSON.parse(localStorage.getItem('me_profile')||'{}')}catch{return {}}})(),button=$('navProfile');
+ if(!button)return;
+ if(user){
+  const name=meta.name||user.displayName||user.email||'Profile';
+  const initial=esc(name.trim().charAt(0).toUpperCase()||'P');
+  const photo=meta.avatar||user.photoURL||'';
+  const avatar=photo
+   ?`<img class="nav-avatar" src="${esc(photo)}" alt="" referrerpolicy="no-referrer">`
+   :`<span class="nav-avatar">${initial}</span>`;
+  button.setAttribute('aria-label',`Profile: ${name}`);
+  button.innerHTML=`${avatar}<span class="nav-label"><span>Profile</span><small>${esc(user.displayName||user.email||'Signed in')}</small></span>`;
+  button.onclick=()=>navigate('profile');
+ }else{
+  button.setAttribute('aria-label','Sign in');
+  button.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${icons.profile}</svg><span class="nav-label"><span>Sign in</span><small>Sign in to your account</small></span>`;
+  button.onclick=()=>{location.href='akun.html'};
+ }
+}
+function renderProfile(){
+ const user=getAuthUser(),card=$('profileCard');
+ if(!card)return;
+ card.innerHTML=user
+  ?`<div style="display:flex;align-items:center;gap:16px;margin-bottom:14px">${user.photoURL?`<img src="${esc(user.photoURL)}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:50%">`:`<span class="nav-avatar" style="width:72px;height:72px;flex-basis:72px;font-size:28px">${esc((user.displayName||user.email||'P').trim().charAt(0).toUpperCase())}</span>`}<div><h3>${esc(user.displayName||'Akun Motion Effect')}</h3><p>${esc(user.email||'Signed in')}</p></div></div><button class="btn primary" onclick="location.href='akun.html'">Kelola akun</button>`
+  :`<h3>Welcome to Motion Effect</h3><p>Sign in to access your workspace.</p><button class="btn primary" onclick="location.href='akun.html'">Sign in</button>`;
+}
+window.renderSidebarProfile=renderSidebarProfile;
+renderSidebarProfile();
+let timer;
+function notify(m){const t=$('toast');t.textContent=window.MotionI18n.t(m);t.style.display='block';clearTimeout(timer);timer=setTimeout(()=>t.style.display='none',2300)}
+let pos=0;
+function navigate(page){
+ if(page==='video'){
+  const last=localStorage.getItem('me_last_project');
+  if(last&&read('me_projects').some(p=>String(p.id)===last))return openEditor(last);
+  return openCreate();
+ }
+ if(window.AppShell)window.AppShell.closeSidebar();
+ const order=['home','projects','create','spotify','profile'],i=order.indexOf(page),next=i<0?5:i;
+ document.documentElement.style.setProperty('--dx',next<pos?'-28px':'28px');pos=next;
+ document.body.classList.toggle('editor-open',page==='editor');
+ if(page!=='editor'&&window.VideoEditor)window.VideoEditor.close();
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page||(page==='settings'&&b.dataset.page==='profile')));
+ if(page==='profile'){if(window.MEProfile&&typeof window.MEProfile.render==='function')window.MEProfile.render();else renderProfile();}
+ scrollTo(0,0);{const _a=document.querySelector('.app');if(_a)_a.scrollTop=0}render();
+ if(page==='profile'){if(window.MEProfile&&typeof window.MEProfile.render==='function')window.MEProfile.render();else renderProfile();}
+}
+window.addEventListener('storage',event=>{
+ if(event.key==='me_user'){
+  renderSidebarProfile();
+  if($('profile').classList.contains('active')){if(window.MEProfile&&typeof window.MEProfile.render==='function')window.MEProfile.render();else renderProfile();}
+ }
+});
+function openCreate(){location.href='create-project.html'}
+function openEditor(id){
+ if(!window.VideoEditor)return notify('Editor belum siap. Muat ulang halaman lalu coba lagi.');
+ window.VideoEditor.open(String(id));
+}
+function render(){
+ const all=read('me_projects');
+ const card=p=>item(p.name,window.MotionI18n.t(p.type||'Creative project')+' '+(p.date||''),btn('Open',`openEditor('${p.id}')`)+btn('Delete',`deleteProject('${p.id}')`));
+ $('projectCount').textContent=window.MotionI18n.t('{count} projects',{count:all.length});
+ $('projectList').innerHTML=all.map(card).join('')||empty('Create your first project to get started.');
+ $('recentProjects').innerHTML=all.slice(0,3).map(card).join('')||empty('No recent projects yet.');
+ if($('savedMusic'))$('savedMusic').innerHTML=read('me_music').map((m,i)=>item(window.MotionI18n.t('Spotify item {index}',{index:i+1}),m.date||'',btn('Play',`playSpotify('${m.id}')`)+btn('×',`removeSpotify('${m.id}')`))).join('')||empty('No saved music yet.');
+ renderAudio();
+}
+async function deleteProject(id){
+ if(!confirm(window.MotionI18n.t('Delete this project?')))return;
+ write('me_projects',read('me_projects').filter(p=>String(p.id)!==id));
+ try{if(window.VideoEditor)await window.VideoEditor.deleteProjectAssets(id)}catch(e){notify('Project dihapus, tetapi file media gagal dibersihkan.')}
+ render();
+}
+
+function applySettings(){
+ localStorage.setItem('me_theme','dark');
+ document.body.classList.remove('light');
+ $('languageSelect').value=localStorage.getItem('me_language')||'id';
+ $('anim').checked=localStorage.getItem('me_animations')!=='off';
+ document.body.classList.toggle('no-motion',!$('anim').checked);
+}
+function save(k,v){if(k==='me_theme')return;localStorage.setItem(k,v);applySettings();notify('Pengaturan disimpan.')}
+
+function searchSpotify(){const q=$('spotifySearch').value.trim();if(!q)return notify('Enter a song or artist.');window.open('https://open.spotify.com/search/'+encodeURIComponent(q),'_blank','noopener')}
+function embed(url){
+ try{const u=new URL(url),m=u.pathname.match(/\/(track|album|playlist|artist)\/(\w+)/);
+ return u.hostname==='open.spotify.com'&&m?`https://open.spotify.com/embed/${m[1]}/${m[2]}`:''}catch{return ''}
+}
+function saveSpotify(){
+ const url=$('spotifyUrl').value.trim();if(!embed(url))return notify('Please enter a valid Spotify link.');
+ write('me_music',[{id:Date.now(),url,date:new Date().toLocaleDateString('id-ID')},...read('me_music')]);
+ $('spotifyUrl').value='';render();notify('Spotify link saved.');
+}
+function playSpotify(id){const m=read('me_music').find(x=>String(x.id)===id);if(m&&window.SpotifyDock&&SpotifyDock.load(m.url,true))return;if(m)$('player').innerHTML=`<iframe height="152" src="${embed(m.url)}" allow="autoplay; encrypted-media"></iframe>`;scrollTo(0,0)}
+function removeSpotify(id){write('me_music',read('me_music').filter(x=>String(x.id)!==id));render()}
+
+const dbReady=new Promise((ok,no)=>{
+ const r=indexedDB.open('MotionEffectDB',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('audio',{keyPath:'id',autoIncrement:true});
+ r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);
+});
+async function store(mode,fn){
+ const db=await dbReady;
+ return new Promise((ok,no)=>{const tx=db.transaction('audio',mode),r=fn(tx.objectStore('audio'));tx.oncomplete=()=>ok(r.result);tx.onerror=()=>no(tx.error)});
+}
+async function renderAudio(){if(!$('audioList'))return;
+ const files=await store('readonly',s=>s.getAll());
+ const list=full=>files.map(f=>item(f.name,'Local audio',btn('Play',`playLocal(${f.id})`)+(full?btn('↓',`downloadLocal(${f.id})`)+btn('×',`deleteLocal(${f.id})`):''))).join('')||empty('No local audio imported.');
+ $('audioList').innerHTML=list(true);$('libraryAudio').innerHTML=list(false);
+}
+async function importAudio(files){for(const f of files)await store('readwrite',s=>s.add({name:f.name,blob:f}));notify('Audio imported.');renderAudio()}
+async function playLocal(id){
+ const f=await store('readonly',s=>s.get(id));
+ if(!f)return notify('Audio tidak ditemukan.');
+ window.MEMusic.playBlob(f.blob,f.name);
+}
+async function downloadLocal(id){const f=await store('readonly',s=>s.get(id));const a=document.createElement('a');a.href=URL.createObjectURL(f.blob);a.download=f.name;a.click()}
+async function deleteLocal(id){await store('readwrite',s=>s.delete(id));renderAudio();notify('Audio deleted.')}
+function preview(file,id){if(file){$(id).src=URL.createObjectURL(file);$(id).hidden=false}}
+
+applySettings();navigate(location.hash==='#profile'?'profile':'home');
+</script>
+<style>
+#settings .item{padding:14px;min-height:70px;background:linear-gradient(120deg,#8b6cff1c,transparent 60%),var(--surface)}
+#settings .theme-value{padding:8px 12px;border:1px solid var(--line);border-radius:11px;color:var(--muted);font-size:13px;font-weight:600}
+#settings .ico{width:42px;height:42px;flex-shrink:0;border-radius:14px;background:#8b6cff26;color:var(--accent);display:grid;place-items:center}
+#settings .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#settings select{display:none}
+.pick{max-width:48%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#anim{appearance:none;width:50px;height:30px;border-radius:30px;background:var(--line);position:relative;transition:.25s}
+#anim:before{content:"";position:absolute;width:24px;height:24px;top:3px;left:3px;border-radius:50%;background:#fff;transition:.25s}
+#anim:checked{background:#7657ee}#anim:checked:before{left:23px}
+.veil{position:fixed;inset:0;z-index:60;background:#0009;display:flex;align-items:flex-end;opacity:0;visibility:hidden;transition:.3s}
+.veil.show{opacity:1;visibility:visible}
+.sheet{width:100%;max-width:600px;margin:auto auto 0;max-height:75vh;display:flex;flex-direction:column;background:var(--surface);border-radius:28px 28px 0 0;padding:10px 14px calc(14px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .38s cubic-bezier(.22,1,.36,1)}
+.show .sheet{transform:none}
+.sheet:before{content:"";width:42px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 10px;flex-shrink:0}
+#opts{overflow-y:auto}
+#opts button{width:100%;display:flex;justify-content:space-between;text-align:left;background:none;border:0;border-radius:14px;padding:14px;font-size:15px}
+#opts button.on{background:#8b6cff26;color:var(--accent);font-weight:700}
+#opts small{display:block;font-size:11px}
+/* Hide top header to avoid camera notch overlap */
+.app > header {
+  visibility: hidden !important;
+  min-height: 36px !important;
+  margin-bottom: 24px !important;
+  pointer-events: none !important;
+}
+
+/* ME MUSIC — LIQUID GLASS */
+#spotify {
+  padding-bottom: 125px;
+}
+
+#spotify .me-music-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 19px;
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 27px;
+  background:
+    radial-gradient(ellipse at 90% 0%,rgba(139,124,255,.27),transparent 55%),
+    linear-gradient(145deg,rgba(35,29,65,.94),rgba(15,15,28,.96));
+  box-shadow: 0 18px 45px rgba(0,0,0,.2);
+}
+
+#spotify .me-music-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+#spotify .me-music-eyebrow {
+  color:#aaa0ff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+#spotify .me-music-top h1 {
+  margin:10px 0 4px;
+  font-size:32px;
+  font-weight:850;
+  letter-spacing:-1.5px;
+}
+
+#spotify .me-music-dot {
+  color:#a99cff;
+}
+
+#spotify .me-music-top p {
+  margin:0;
+  color:#aaa8bb;
+  font-size:12px;
+}
+
+#spotify .me-music-disc {
+  width:76px;
+  height:76px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:linear-gradient(145deg,#a99aff,#6652c9);
+  box-shadow:0 0 35px rgba(139,124,255,.3);
+  font-size:34px;
+  color:white;
+}
+
+#spotify .me-music-search {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:25px;
+  padding:5px 6px 5px 13px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:16px;
+  background:rgba(255,255,255,.075);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+
+#spotify .me-music-search > span {
+  font-size:23px;
+  color:#b8adff;
+}
+
+#spotify .me-music-search input {
+  min-width:0;
+  flex:1;
+  margin:0;
+  padding:10px 0;
+  border:0;
+  outline:0;
+  background:transparent;
+}
+
+#spotify .me-music-search button,
+#spotify .me-music-save {
+  padding:10px 15px;
+  border:0;
+  border-radius:12px;
+  color:white;
+  background:#8170ed;
+  font-weight:700;
+}
+
+#spotify .me-music-moods {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:17px;
+}
+
+#spotify .me-music-external {
+  margin-top:17px;
+  padding:9px 13px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:12px;
+  color:#d8d2ff;
+  background:rgba(255,255,255,.06);
+}
+
+#spotify .me-music-section {
+  margin-top:28px;
+}
+
+#spotify .me-music-section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:14px;
+}
+
+#spotify .me-music-section-head h2 {
+  margin:5px 0 0;
+  font-size:20px;
+}
+
+#spotify .me-music-import {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:10px 14px;
+  border:1px solid rgba(165,150,255,.3);
+  border-radius:13px;
+  color:#d7ceff;
+  background:rgba(139,124,255,.13);
+  font-size:12px;
+  font-weight:700;
+}
+
+#spotify .me-music-import input {
+  display:none;
+}
+
+#spotify .me-music-link-box {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:13px;
+}
+
+#spotify .me-music-link-box input {
+  flex:1;
+  min-width:180px;
+}
+
+#spotify .me-music-save {
+  min-height:43px;
+}
+
+/* ME FLOATING ISLAND */
+#me-player-island {
+  --mei-accent:#a394ff;
+  position:fixed;
+  z-index:999;
+  left:50%;
+  bottom:calc(76px + env(safe-area-inset-bottom));
+  width:min(390px, calc(100% - 28px));
+  transform:translate(-50%, 25px) scale(.96);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .35s ease,transform .45s cubic-bezier(.2,.85,.25,1);
+  font-family:inherit;
+}
+
+#me-player-island.visible {
+  opacity:1;
+  transform:translate(-50%,0) scale(1);
+  pointer-events:auto;
+}
+
+#me-player-island .mei-panel {
+  display:none;
+  padding:17px;
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:25px;
+  background:rgba(24,22,38,.88);
+  color:white;
+  box-shadow:0 18px 55px rgba(0,0,0,.4);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  margin-bottom:10px;
+}
+
+#me-player-island.expanded .mei-panel {
+  display:block;
+  animation:mei-open .35s cubic-bezier(.2,.85,.25,1);
+}
+
+@keyframes mei-open {
+  from {opacity:0;transform:translateY(12px) scale(.96)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+#me-player-island .mei-grabber {
+  width:35px;
+  height:4px;
+  border-radius:10px;
+  background:rgba(255,255,255,.3);
+  margin:0 auto 17px;
+}
+
+#me-player-island .mei-track {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+#me-player-island .mei-art {
+  width:49px;
+  height:49px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  border-radius:15px;
+  background:linear-gradient(135deg,#a394ff,#6550c8);
+  font-size:24px;
+}
+
+#me-player-island .mei-info {
+  flex:1;
+  min-width:0;
+}
+
+#me-player-island .mei-info strong,
+#me-player-island .mei-info span {
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+#me-player-island .mei-info strong {
+  font-size:14px;
+}
+
+#me-player-island .mei-info span {
+  margin-top:5px;
+  color:#aaa3c4;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+#me-player-island button {
+  border:0;
+  color:white;
+  cursor:pointer;
+}
+
+#me-player-island .mei-play {
+  width:39px;
+  height:39px;
+  border-radius:50%;
+  background:var(--mei-accent);
+  font-size:15px;
+}
+
+#me-player-island .mei-progress {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:19px;
+  color:#aaa3c4;
+  font-size:10px;
+}
+
+#me-player-island .mei-progress input {
+  flex:1;
+  min-width:0;
+  accent-color:var(--mei-accent);
+}
+
+#me-player-island .mei-controls {
+  display:flex;
+  justify-content:space-between;
+  margin-top:13px;
+}
+
+#me-player-island .mei-controls button {
+  padding:9px 12px;
+  border-radius:11px;
+  background:rgba(255,255,255,.08);
+  font-size:11px;
+}
+
+#me-player-island .mei-pill {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:12px 16px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:30px;
+  background:rgba(27,25,42,.91);
+  box-shadow:0 9px 35px rgba(0,0,0,.32);
+  backdrop-filter:blur(25px);
+  -webkit-backdrop-filter:blur(25px);
+  color:white;
+}
+
+#me-player-island .mei-equalizer {
+  color:var(--mei-accent);
+  font-size:19px;
+}
+
+#me-player-island #mei-mini-title {
+  flex:1;
+  overflow:hidden;
+  text-align:left;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  font-size:12px;
+}
+
+#me-player-island #mei-mini-play {
+  font-size:13px;
+}
+</style>
+
+<div class="veil" id="veil"><div class="sheet"><h3 id="sheetTitle"></h3><input class="input" id="find" placeholder="Cari bahasa / Search"><div id="opts"></div></div></div>
+<script>
+(()=>{
+const lang=$('languageSelect');
+const current=()=>window.MotionI18n.getLocale();
+const tr=(s,values)=>window.MotionI18n.t(s,values);
+const languageNames={};
+for(const code of window.MotionI18n.getSupportedLocales()){
+ let name;
+ if(typeof Intl.DisplayNames==='function')name=new Intl.DisplayNames([code],{type:'language'}).of(code);
+ languageNames[code]=name||({en:'English',id:'Indonesia'}[code]||code);
+}
+lang.replaceChildren(new Option(tr('Auto'),'auto'));
+for(const code of window.MotionI18n.getSupportedLocales())lang.add(new Option(languageNames[code],code));
+function translate(){
+ window.MotionI18n.apply(document.body);
+ document.documentElement.lang=current();
+ document.documentElement.dir='ltr';
+ lang.nextElementSibling.textContent=tr(lang.selectedOptions[0].text)+' ▾';
+ window.updateNavToggleLabel($('navToggle').getAttribute('aria-expanded')==='true');
+}
+window.updateNavToggleLabel=expanded=>{
+ const label=tr(expanded?'Close':'Open');
+ $('navToggleLabel').textContent=label;
+ $('navToggleContext').textContent=tr('Sidebar Menu');
+ $('navToggle').setAttribute('aria-label',tr(expanded?'Close sidebar menu':'Open sidebar menu'));
+};
+for(const s of [lang]){
+ const b=document.createElement('button');b.className='btn pick';s.after(b);
+ b.onclick=e=>{e.preventDefault();open(s,b)};
+}
+function open(s){
+ const long=s===lang,find=$('find');
+ $('sheetTitle').textContent=tr(long?'Language':'Appearance');
+ find.hidden=!long;find.value='';
+ const draw=()=>{
+  const q=find.value.toLowerCase();
+  $('opts').innerHTML=[...s.options].map(o=>{
+   const sub=long&&o.value!=='auto'?(languageNames[o.value]||''):'';
+   if(q&&!(o.text+' '+sub).toLowerCase().includes(q))return '';
+   return `<button data-v="${o.value}" class="${o.value===s.value?'on':''}"><span dir="auto">${tr(o.text)}<small>${sub}</small></span>${o.value===s.value?'✓':''}</button>`;
+  }).join('');
+ };
+ find.oninput=draw;draw();
+ $('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.value=b.dataset.v;s.onchange();$('veil').classList.remove('show')};
+ $('veil').classList.add('show');
+}
+$('veil').onclick=e=>{if(e.target===$('veil'))$('veil').classList.remove('show')};
+
+const paths=['M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18','M13 3 5 14h6l-1 7 9-12h-6z','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v6M12 7.5v.1'];
+document.querySelectorAll('#settings .item').forEach((row,i)=>row.insertAdjacentHTML('afterbegin',`<span class="ico"><svg viewBox="0 0 24 24"><path d="${paths[i]}"/></svg></span>`));
+
+const base=applySettings;
+applySettings=()=>{base();lang.value=localStorage.getItem('me_language')||'auto';translate()};
+applySettings();
+})();
+</script>
+<script>
+if($('moods'))$('moods').innerHTML=['Lagu viral Indonesia','Galau','Phonk','Lofi santai','DJ remix','Backsound cinematic']
+ .map(q=>`<button class="btn" style="border-radius:30px" onclick="$('spotifySearch').value='${q}';searchSpotify()">${q}</button>`).join('');
+// ikon resmi (opsional): taruh spotify-icon.svg di folder yang sama
+const icon=new Image();
+icon.onload=()=>{icon.alt='';icon.width=icon.height=26;document.querySelector('.nav [data-page=spotify] svg').replaceWith(icon)};
+icon.src='spotify-icon.svg';
+</script>
+<script src="app-shell.js"></script>
+<script type="module" src="profile-pro.js?v=2.4"></script>
+<script src="keyframes.js"></script>
+<script src="tracks.js"></script>
+<script src="graph.js"></script>
+<script src="video-editor.js?v=20261228-fase1"></script>
+<script src="project-format.js?v=1.1"></script>
+<script src="project-interchange-ui.js?v=1.0"></script>
+<script type="module" src="cloud-projects.js?v=1.0"></script>
+<link rel="stylesheet" href="ui-upgrade.css?v=20261218-ui5">
+<script src="nav-motion.js"></script>
+<script src="pwa.js"></script>
+
+/* ==========================================
+   MOTION EFFECT — ME AI STUDIO ENGINE
+   Local image processing + video preview
+========================================== */
+<script>
+(() => {
+  'use strict';
+
+  const root = document.getElementById('spotify');
+  if (!root || root.dataset.maiInitialized) return;
+  root.dataset.maiInitialized = 'true';
+
+  const $ = id => document.getElementById(id);
+  const fileInput = $('maiFileInput');
+  const dropzone = $('maiDropzone');
+  const previewArea = $('maiPreviewArea');
+  const image = $('maiImagePreview');
+  const video = $('maiVideoPreview');
+  const controls = $('maiControls');
+  const toast = $('maiToast');
+
+  let currentFile = null;
+  let currentURL = null;
+  let currentType = null;
+  let toastTimer = null;
+
+  const sliders = {
+    brightness: $('maiBrightness'),
+    contrast: $('maiContrast'),
+    saturation: $('maiSaturation'),
+    blur: $('maiBlur')
+  };
+
+  function notify(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  function releaseURL() {
+    if (currentURL) URL.revokeObjectURL(currentURL);
+    currentURL = null;
+  }
+
+  function updatePreview() {
+    const b = sliders.brightness.value;
+    const c = sliders.contrast.value;
+    const s = sliders.saturation.value;
+    const blur = sliders.blur.value;
+
+    const filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${blur}px)`;
+
+    if (currentType === 'image') image.style.filter = filter;
+    if (currentType === 'video') video.style.filter = filter;
+
+    $('maiBrightnessValue').textContent = b + '%';
+    $('maiContrastValue').textContent = c + '%';
+    $('maiSaturationValue').textContent = s + '%';
+    $('maiBlurValue').textContent = blur + 'px';
+  }
+
+  function resetAdjustments() {
+    sliders.brightness.value = 100;
+    sliders.contrast.value = 100;
+    sliders.saturation.value = 100;
+    sliders.blur.value = 0;
+    updatePreview();
+  }
+
+  function openFile(file) {
+    if (!file) return;
+
+    const isImage = file.type.startsWith('image/');
+    const isVideo = file.type.startsWith('video/');
+
+    if (!isImage && !isVideo) {
+      notify('Format file tidak didukung.');
+      return;
+    }
+
+    releaseURL();
+    currentFile = file;
+    currentURL = URL.createObjectURL(file);
+    currentType = isImage ? 'image' : 'video';
+
+    image.hidden = true;
+    video.hidden = true;
+    image.removeAttribute('src');
+    video.removeAttribute('src');
+
+    if (isImage) {
+      image.src = currentURL;
+      image.hidden = false;
+    } else {
+      video.src = currentURL;
+      video.hidden = false;
+    }
+
+    $('maiFileName').textContent = file.name;
+    $('maiPreviewInfo').textContent =
+      `${currentType.toUpperCase()} · ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+
+    dropzone.hidden = true;
+    previewArea.hidden = false;
+    controls.hidden = false;
+
+    $('maiExport').textContent = isImage ? 'Export image ↓' : 'Video preview only';
+    $('maiExportNote').textContent = isImage
+      ? 'Local image processing · No AI API connected'
+      : 'Video adjustments are preview-only in this version.';
+
+    resetAdjustments();
+    notify('Media berhasil dimuat.');
+  }
+
+  $('maiChooseFile').addEventListener('click', () => fileInput.click());
+  $('maiImportHero').addEventListener('click', () => fileInput.click());
+
+  fileInput.addEventListener('change', event => {
+    openFile(event.target.files[0]);
+  });
+
+  $('maiRemoveMedia').addEventListener('click', () => {
+    releaseURL();
+    currentFile = null;
+    currentType = null;
+    fileInput.value = '';
+    image.removeAttribute('src');
+    video.pause();
+    video.removeAttribute('src');
+    image.hidden = true;
+    video.hidden = true;
+    previewArea.hidden = true;
+    controls.hidden = true;
+    dropzone.hidden = false;
+    resetAdjustments();
+    notify('Media dihapus.');
+  });
+
+  $('maiReset').addEventListener('click', () => {
+    resetAdjustments();
+    notify('Adjustment direset.');
+  });
+
+  Object.values(sliders).forEach(slider => {
+    slider.addEventListener('input', updatePreview);
+  });
+
+  ['dragenter', 'dragover'].forEach(type => {
+    dropzone.addEventListener(type, event => {
+      event.preventDefault();
+      dropzone.classList.add('dragging');
+    });
+  });
+
+  ['dragleave', 'drop'].forEach(type => {
+    dropzone.addEventListener(type, event => {
+      event.preventDefault();
+      dropzone.classList.remove('dragging');
+    });
+  });
+
+  dropzone.addEventListener('drop', event => {
+    openFile(event.dataTransfer.files[0]);
+  });
+
+  $('maiPreviewFrame').addEventListener('dragover', event => event.preventDefault());
+  $('maiPreviewFrame').addEventListener('drop', event => {
+    event.preventDefault();
+    openFile(event.dataTransfer.files[0]);
+  });
+
+  const presets = {
+    normal: [100, 100, 100, 0],
+    cinematic: [95, 115, 85, 0],
+    vivid: [105, 110, 145, 0],
+    soft: [108, 90, 85, 1],
+    mono: [100, 115, 0, 0]
+  };
+
+  document.querySelectorAll('[data-mai-preset]').forEach(button => {
+    button.addEventListener('click', () => {
+      const values = presets[button.dataset.maiPreset];
+      if (!values) return;
+
+      [sliders.brightness.value, sliders.contrast.value,
+       sliders.saturation.value, sliders.blur.value] = values;
+
+      updatePreview();
+      notify('Preset diterapkan.');
+    });
+  });
+
+  $('maiExport').addEventListener('click', () => {
+    if (!currentFile || currentType !== 'image') {
+      notify('Export video belum tersedia. Ini masih preview.');
+      return;
+    }
+
+    if (!image.complete || !image.naturalWidth) {
+      notify('Tunggu gambar selesai dimuat.');
+      return;
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+
+    const ctx = canvas.getContext('2d');
+    ctx.filter = getComputedStyle(image).filter || 'none';
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    const exportButton = $('maiExport');
+    exportButton.disabled = true;
+    exportButton.textContent = 'Processing...';
+
+    canvas.toBlob(blob => {
+      exportButton.disabled = false;
+      exportButton.textContent = 'Export image ↓';
+
+      if (!blob) {
+        notify('Gagal memproses gambar.');
+        return;
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `ME-Enhanced-${Date.now()}.png`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      notify('Gambar berhasil diekspor!');
+    }, 'image/png');
+  });
+
+  document.querySelectorAll('[data-mai-category]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-mai-category]').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+
+      const category = button.dataset.maiCategory;
+      document.querySelectorAll('.mai-tool').forEach(tool => {
+        tool.hidden = category !== 'all' && tool.dataset.type !== category;
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-mai-tool]').forEach(button => {
+    button.addEventListener('click', () => {
+      const tool = button.dataset.maiTool;
+      $('maiEditor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      if (tool === 'background' || tool === 'upscale' ||
+          tool === 'video-upscale' || tool === 'restoration') {
+        notify('Fitur ini membutuhkan AI processing API.');
+        return;
+      }
+
+      if (tool === 'enhance' || tool === 'portrait') {
+        notify('Import foto untuk memulai pengolahan.');
+        fileInput.accept = 'image/*';
+      } else {
+        notify('Import video untuk membuka preview.');
+        fileInput.accept = 'video/*';
+      }
+
+      fileInput.click();
+    });
+  });
+
+  window.addEventListener('beforeunload', releaseURL);
+})();
+</script>
+<script src="version.js"></script>
+<script src="live-update.bundle.js"></script>
+<script src="update.js"></script>
+</body>
+</html>
